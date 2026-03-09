@@ -1,0 +1,3 @@
+# Backend on Windows IIS: use Waitress instead of Gunicorn.
+-r base.txt
+waitress>=3.0,<4

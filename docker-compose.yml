@@ -1,0 +1,24 @@
+# Run MySQL for local development: docker compose up -d mysql
+# Then set in .env: DJANGO_DB_ENGINE=mysql and the MYSQL_* vars below.
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: fire_alarm_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: fire_alarm
+      MYSQL_USER: fire_alarm
+      MYSQL_PASSWORD: fire_alarm
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql_data:
